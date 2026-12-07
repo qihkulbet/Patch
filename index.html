@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050b1d">
+  <title>QIHZZ PATCHER — Video Processing Tool</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">▶</span><span>QIHZZ <b>PATCHER</b></span></a>
+    <nav>
+      <a class="active" href="#home">⌂ <span>Home</span></a>
+      <a href="#features">▣ <span>Features</span></a>
+      <a href="#about">ⓘ <span>About</span></a>
+      <a href="#guide">▤ <span>Guide</span></a>
+    </nav>
+    <div class="top-actions"><span class="status-dot"></span><span class="version">v1.0.0</span></div>
+  </header>
+
+  <main id="home" class="container">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">▶ &nbsp; VIDEO PROCESSING TOOL</span>
+        <h1>QIHZZ <strong>PATCHER</strong></h1>
+        <h2>Patch, Enhance, and Process Your Videos</h2>
+        <p>Faster · Higher Quality · 100% Local</p>
+        <div class="benefits">
+          <span>ϟ <small>Local<br>Processing</small></span>
+          <span>⬟ <small>Private &<br>Secure</small></span>
+          <span>▣ <small>Works on<br>Modern Browsers</small></span>
+          <span>⌁ <small>No Upload<br>to Server</small></span>
+        </div>
+        <a class="cta" href="#tools">Make Your Video Even Better <b>»</b></a>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="big-play">▶</div></div>
+    </section>
+
+    <section id="tools" class="tool-grid">
+      <article class="tool-card patch-card">
+        <div class="card-heading"><span class="tool-icon">🔧</span><div><h3>PATCH MODE</h3><p>Re-encode video for improved playback compatibility.</p></div></div>
+        <label class="dropzone" for="patch-file" id="patch-drop">
+          <input id="patch-file" type="file" accept="video/*,.mp4,.mov,.mkv,.webm">
+          <span class="upload-icon">☁</span><strong>Drag &amp; drop your video here</strong><span>or <b>click to browse</b></span>
+          <small>Video files · MP4, MOV, MKV, WEBM · Recommended max 500 MB</small>
+        </label>
+        <div class="info-title">ⓘ &nbsp;Video Information</div>
+        <div class="info-grid" id="patch-info">
+          <div><span>▣ Resolution</span><b id="patch-resolution">—</b></div>
+          <div><span>◉ FPS</span><b id="patch-fps">—</b></div>
+          <div><span>▤ Size</span><b id="patch-size">—</b></div>
+          <div><span>◷ Duration</span><b id="patch-duration">—</b></div>
+        </div>
+        <button class="action-btn blue" id="patch-start" disabled>▶ &nbsp; Start Patch <span>›</span></button>
+      </article>
+
+      <article class="tool-card fps-card">
+        <div class="card-heading"><span class="tool-icon purple">▥</span><div><h3>FPS SCALE MODE</h3><p>Convert video to a selected frame rate.</p></div></div>
+        <label class="dropzone purple-zone" for="fps-file" id="fps-drop">
+          <input id="fps-file" type="file" accept="video/*,.mp4,.mov,.mkv,.webm">
+          <span class="upload-icon">☁</span><strong>Drag &amp; drop your video here</strong><span>or <b>click to browse</b></span>
+          <small>Video files · MP4, MOV, MKV, WEBM · Recommended max 500 MB</small>
+        </label>
+        <div class="settings-title">⚙ &nbsp;Settings</div>
+        <div class="settings-row">
+          <label>Target FPS<select id="target-fps"><option value="30">30 FPS</option><option value="60" selected>60 FPS</option><option value="120">120 FPS</option></select></label>
+          <label>Quality<select id="quality"><option value="high">High Quality</option><option value="balanced" selected>Balanced</option><option value="smaller">Smaller File</option></select></label>
+        </div>
+        <div class="selected-file" id="fps-selected">No video selected</div>
+        <button class="action-btn violet" id="fps-start" disabled>🚀 &nbsp; Start Process <span>›</span></button>
+      </article>
+    </section>
+
+    <section class="processing-panel" id="processing">
+      <div class="process-main">
+        <div class="process-title"><span class="spinner" id="spinner"></span><div><h3 id="process-heading">Ready to process</h3><p id="process-subtitle">Choose a video and start a processing mode.</p></div></div>
+        <div class="progress-line"><div id="progress-fill"></div></div>
+        <div class="progress-meta"><span id="progress-label">0%</span><span id="progress-state">Waiting</span></div>
+        <div class="log-box"><b>›› &nbsp;Process Log</b><div id="log-list"><p class="muted">Waiting for a task...</p></div></div>
+      </div>
+      <aside class="result-box"><div class="result-icon">▣</div><b id="result-title">Your processed video</b><p id="result-description">Your result will appear here after processing.</p><a id="download-link" class="download-btn hidden" download="qihzz-processed.mp4">⬇ Download Video</a></aside>
+    </section>
+
+    <section id="features" class="feature-strip">
+      <div><b>01</b><span><strong>Private processing</strong><small>Files are processed in your browser.</small></span></div>
+      <div><b>02</b><span><strong>Video compatibility</strong><small>Re-encode to MP4 H.264/AAC.</small></span></div>
+      <div><b>03</b><span><strong>FPS conversion</strong><small>Choose 30, 60, or 120 FPS.</small></span></div>
+    </section>
+    <section id="guide" class="guide"><h3>Quick Guide</h3><p>1. Choose a mode and select a video. &nbsp; 2. Check the video information or FPS setting. &nbsp; 3. Press Start and wait until processing finishes. &nbsp; 4. Download your MP4 result.</p><p class="notice">Note: FPS conversion changes the output frame rate by duplicating or dropping frames; it is not AI frame interpolation. Processing speed depends on your device, browser, video length, and file size. Keep this page open while processing.</p></section>
+    <footer id="about"><a class="brand" href="#"><span class="brand-mark">▶</span><span>QIHZZ <b>PATCHER</b></span></a><span>Better Video, Better Experience.</span><small>Made with ♥ by Qihzz</small></footer>
+  </main>
+  <script src="https://unpkg.com/@ffmpeg/ffmpeg@0.11.6/dist/ffmpeg.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
